@@ -1,0 +1,78 @@
+version: '3.8'
+
+services:
+  api-gateway:
+    build: ./api-gateway
+    container_name: api-gateway
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./api-gateway:/app
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+    depends_on:
+      - servicio-productos
+      - servicio-usuarios
+      - servicio-pedidos
+      - servicio-inventario
+      - servicio-promociones
+    networks:
+      - tienda-network
+
+  servicio-productos:
+    build: ./servicio-productos
+    container_name: servicio-productos
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./servicio-productos:/app
+    command: uvicorn main:app --host 0.0.0.0 --port 8001 --reload
+    networks:
+      - tienda-network
+
+  servicio-usuarios:
+    build: ./servicio-usuarios
+    container_name: servicio-usuarios
+    ports:
+      - "8002:8002"
+    volumes:
+      - ./servicio-usuarios:/app
+    command: uvicorn main:app --host 0.0.0.0 --port 8002 --reload
+    networks:
+      - tienda-network
+
+  servicio-pedidos:
+    build: ./servicio-pedidos
+    container_name: servicio-pedidos
+    ports:
+      - "8003:8003"
+    volumes:
+      - ./servicio-pedidos:/app
+    command: uvicorn main:app --host 0.0.0.0 --port 8003 --reload
+    networks:
+      - tienda-network
+
+  servicio-inventario:
+    build: ./servicio-inventario
+    container_name: servicio-inventario
+    ports:
+      - "8004:8004"
+    volumes:
+      - ./servicio-inventario:/app
+    command: uvicorn main:app --host 0.0.0.0 --port 8004 --reload
+    networks:
+      - tienda-network
+
+  servicio-promociones:
+    build: ./servicio-promociones
+    container_name: servicio-promociones
+    ports:
+      - "8005:8005"
+    volumes:
+      - ./servicio-promociones:/app
+    command: uvicorn main:app --host 0.0.0.0 --port 8005 --reload
+    networks:
+      - tienda-network
+
+networks:
+  tienda-network:
+    driver: bridge
